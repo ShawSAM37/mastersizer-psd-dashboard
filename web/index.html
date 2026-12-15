@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Particle Size Insights · Mastersizer dashboard</title>
+  <meta name="description" content="Mastersizer 2000 particle-size results, normalised and explained in plain language.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='18' r='7' fill='%231f5fbf'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%2390b0e6'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%23c4312b'/%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="18" r="7" fill="#1f5fbf"/><circle cx="21" cy="11" r="5" fill="#90b0e6"/><circle cx="23" cy="23" r="3" fill="#c4312b"/></svg>
+      <div>
+        <h1>Particle Size Insights</h1>
+        <p>Mastersizer 2000 lab results, in plain language</p>
+      </div>
+    </div>
+    <span id="mode" class="mode">Loading…</span>
+  </header>
+
+  <main>
+    <section class="card controls" aria-label="Filters">
+      <label>Machine
+        <select id="machine"></select>
+      </label>
+      <label>Material
+        <select id="material"></select>
+      </label>
+      <label>From
+        <input type="date" id="start">
+      </label>
+      <label>To
+        <input type="date" id="end">
+      </label>
+      <div class="quick" role="group" aria-label="Quick range">
+        <button data-days="7">7 days</button>
+        <button data-days="30">30 days</button>
+        <button data-days="90">90 days</button>
+        <button data-days="0">All</button>
+      </div>
+      <button id="csv" class="primary">Download CSV</button>
+    </section>
+
+    <section class="kpis" aria-live="polite">
+      <article class="card kpi"><h2>Typical particle size</h2><p class="big" id="k-d50">–</p><p class="sub" id="k-d50-text"></p></article>
+      <article class="card kpi"><h2>Consistency</h2><p class="big" id="k-span">–</p><p class="sub" id="k-span-text"></p></article>
+      <article class="card kpi"><h2>Within specification</h2><p class="big" id="k-spec">–</p><p class="sub" id="k-spec-text"></p></article>
+      <article class="card kpi"><h2>Results in range</h2><p class="big" id="k-runs">–</p><p class="sub" id="k-runs-text"></p></article>
+    </section>
+
+    <section class="charts">
+      <article class="card chart">
+        <header><h2>Median size over time</h2><p>Each dot is one measurement. Red dots are outside spec. Click a dot to inspect it.</p></header>
+        <div class="canvas"><canvas id="trend"></canvas></div>
+      </article>
+      <article class="card chart">
+        <header><h2>How the sizes are spread</h2><p>Share of the sample at each size. A narrow peak means a uniform material.</p></header>
+        <div class="canvas"><canvas id="dist"></canvas></div>
+        <p class="hint" id="dist-hint"></p>
+      </article>
+    </section>
+
+    <section class="card">
+      <header class="table-head">
+        <h2>Measurements</h2>
+        <p>Click rows to compare up to four results on the distribution chart.</p>
+      </header>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measured</th><th>Sample</th><th>Material</th><th class="num">Median (µm)</th><th class="num">d10 / d90 (µm)</th><th>Spread</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <button id="more" class="ghost" hidden>Show more</button>
+    </section>
+
+    <details class="card glossary">
+      <summary>What do these numbers mean?</summary>
+      <dl>
+        <dt>Median size (d50)</dt><dd>Half of the sample, by volume, is finer than this size. The single best "how big are the particles" number.</dd>
+        <dt>d10 and d90</dt><dd>10 % of the sample is finer than d10; 90 % is finer than d90. Together they show the fine and coarse ends.</dd>
+        <dt>Spread (span)</dt><dd>(d90 − d10) ÷ d50. Below about 1.2 the material is very uniform; above 3 it is a wide mix of fine and coarse.</dd>
+        <dt>Specification</dt><dd>Each material has a target band for its median and a ceiling for d90. Results outside them are flagged.</dd>
+        <dt>µm</dt><dd>Micrometre, a thousandth of a millimetre. A human hair is about 70 µm wide.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="foot">
+    <p>Reports are parsed from Mastersizer 2000 PDFs, normalised, and checked against the instrument's own figures. The public demo runs on synthetic data.
+    <a href="https://github.com/ShawSAM37/mastersizer-psd-dashboard">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>

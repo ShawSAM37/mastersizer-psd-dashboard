@@ -1,0 +1,17 @@
+{
+  "machines": [
+    {"serial": "SIM-MS2K-0417", "name": "Mastersizer A", "location": "Raw Materials Lab"},
+    {"serial": "SIM-MS2K-0522", "name": "Mastersizer B", "location": "Pellet Plant Lab"},
+    {"serial": "SIM-MS2K-0631", "name": "Mastersizer C", "location": "Blast Furnace Lab"}
+  ],
+  "materials": [
+    {"code": "GC",  "name": "Ground ore concentrate", "particle": "Haematite", "density": 5.26,
+     "d50_min": 18, "d50_max": 30, "d90_max": 120},
+    {"code": "PF",  "name": "Pellet feed",            "particle": "Haematite", "density": 5.26,
+     "d50_min": 22, "d50_max": 38, "d90_max": 110},
+    {"code": "LS",  "name": "Limestone flux",         "particle": "Limestone", "density": 2.71,
+     "d50_min": 35, "d50_max": 60, "d90_max": 220},
+    {"code": "PCI", "name": "Coal fines (PCI)",       "particle": "Coal",      "density": 1.35,
+     "d50_min": 45, "d50_max": 75, "d90_max": 250}
+  ]
+}
